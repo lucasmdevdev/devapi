@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevAPI — Free Developer Utility API</title>
+<meta name="description" content="Free API for QR codes, UUIDs, hashing, placeholder images, passwords, and more. 100 requests/day free. Built for developers.">
+<style>
+:root{--bg:#0a0a0f;--surface:#12121a;--border:#1e1e2e;--accent:#6366f1;--accent2:#8b5cf6;--text:#e2e8f0;--dim:#64748b;--green:#10b981}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'SF Mono',Monaco,monospace;background:var(--bg);color:var(--text);line-height:1.6}
+.container{max-width:900px;margin:0 auto;padding:20px}
+header{padding:40px 0;text-align:center}
+h1{font-size:2.5rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.tagline{color:var(--dim);margin-top:8px;font-size:1.1rem}
+.badge{display:inline-block;background:rgba(16,185,129,.12);color:var(--green);border:1px solid rgba(16,185,129,.25);padding:3px 12px;border-radius:20px;font-size:12px;margin-top:16px}
+.endpoints{margin:40px 0}
+.endpoint{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin:8px 0;cursor:pointer;transition:border-color .2s}
+.endpoint:hover{border-color:var(--accent)}
+.method{display:inline-block;background:rgba(99,102,241,.15);color:var(--accent);padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;margin-right:8px}
+.method.post{background:rgba(234,179,8,.15);color:#eab308}
+.path{font-weight:600}
+.desc{color:var(--dim);font-size:13px;margin-top:6px}
+.try-it{display:none;margin-top:12px;padding:12px;background:var(--bg);border-radius:6px;font-size:13px}
+.try-it.active{display:block}
+.try-it code{color:var(--green);word-break:break-all}
+.try-btn{background:var(--accent);color:#fff;border:none;padding:6px 14px;border-radius:4px;cursor:pointer;font-size:12px;margin-top:8px;font-family:inherit}
+.try-btn:hover{opacity:.9}
+#result{margin-top:8px;padding:8px;background:#1a1a2e;border-radius:4px;white-space:pre-wrap;font-size:12px;max-height:200px;overflow:auto;display:none}
+.pricing{text-align:center;margin:60px 0;padding:40px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.pricing h2{font-size:1.5rem;margin-bottom:20px}
+.plans{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.plan{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:24px;min-width:240px;text-align:center}
+.plan.pro{border-color:var(--accent)}
+.plan h3{font-size:1.1rem;margin-bottom:8px}
+.plan .price{font-size:2rem;font-weight:800;color:var(--accent)}
+.plan .price small{font-size:.8rem;color:var(--dim);font-weight:400}
+.plan ul{list-style:none;text-align:left;margin:16px 0;font-size:13px}
+.plan li{padding:4px 0}
+.plan li::before{content:"✓ ";color:var(--green)}
+.cta{display:inline-block;margin-top:16px;padding:10px 24px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;text-decoration:none;border-radius:6px;font-weight:700;font-size:14px}
+footer{text-align:center;padding:40px 0;color:var(--dim);font-size:12px}
+footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <h1>&lt;DevAPI/&gt;</h1>
+  <p class="tagline">Free developer utility API. No signup. No API key.</p>
+  <div class="badge">100 requests/day — free forever</div>
+</header>
+
+<div class="endpoints">
+  <h2 style="margin-bottom:16px;font-size:1.2rem">Endpoints</h2>
+
+  <div class="endpoint" onclick="toggle(this)">
+    <span class="method">GET</span><span class="path">/api/qr?text=hello&size=300</span>
+    <div class="desc">Generate QR codes as PNG or SVG</div>
+    <div class="try-it"><code id="ex-qr">curl "BASE/api/qr?text=https://example.com&size=300"</code><br><button class="try-btn" onclick="event.stopPropagation();tryIt('/api/qr?text=Hello+DevAPI&size=200','img')">Try it →</button><div id="result"></div></div>
+  </div>
+
+  <div class="endpoint" onclick="toggle(this)">
+    <span class="method">GET</span><span class="path">/api/uuid?count=5</span>
+    <div class="desc">Generate v4 UUIDs (up to 100 at once)</div>
+    <div class="try-it"><code>curl "BASE/api/uuid?count=5"</code><br><button class="try-btn" onclick="event.stopPropagation();tryIt('/api/uuid?count=3')">Try it →</button><div id="result"></div></div>
+  </div>
+
+  <div class="endpoint" onclick="toggle(this)">
+    <span class="method">GET</span><span class="path">/api/hash?text=hello&algorithm=sha256</span>
+    <div class="desc">Generate MD5, SHA1, SHA256, SHA512 hashes</div>
+    <div class="try-it"><code>curl "BASE/api/hash?text=hello&algorithm=sha256"</code><br><button class="try-btn" onclick="event.stopPropagation();tryIt('/api/hash?text=hello&algorithm=sha256')">Try it →</button><div id="result"></div></div>
+  </div>
+
+  <div class="endpoint" onclick="toggle(this)">
+    <span class="method">GET</span><span class="path">/api/password?length=20&symbols=true</span>
+    <div class="desc">Generate cryptographically secure passwords</div>
+    <div class="try-it"><code>curl "BASE/api/password?length=20"</code><br><button class="try-btn" onclick="event.stopPropagation();tryIt('/api/password?length=24')">Try it →</button><div id="result"></div></div>
+  </div>
+
+  <div class="endpoint" onclick="toggle(this)">
+    <span class="method">GET</span><span class="path">/api/placeholder/600x400?bg=6366f1&fg=fff</span>
+    <div class="desc">Dynamic placeholder images (SVG)</div>
+    <div class="try-it"><code>curl "BASE/api/placeholder/400x200?text=Hello"</code><br><button class="try-btn" onclick="event.stopPropagation();tryIt('/api/placeholder/400x120?bg=6366f1&fg=ffffff&text=DevAPI','img')">Try it →</button><div id="result"></div></div>
+  </div>
+
+  <div class="endpoint" onclick="toggle(this)">
+    <span class="method">GET</span><span class="path">/api/base64/encode?text=hello</span>
+    <div class="desc">Base64 encode and decode strings</div>
+    <div class="try-it"><code>curl "BASE/api/base64/encode?text=hello"</code><br><button class="try-btn" onclick="event.stopPropagation();tryIt('/api/base64/encode?text=Hello+DevAPI')">Try it →</button><div id="result"></div></div>
+  </div>
+
+  <div class="endpoint" onclick="toggle(this)">
+    <span class="method">GET</span><span class="path">/api/timestamp?ts=1711700000</span>
+    <div class="desc">Convert Unix timestamps to human-readable dates</div>
+    <div class="try-it"><code>curl "BASE/api/timestamp"</code><br><button class="try-btn" onclick="event.stopPropagation();tryIt('/api/timestamp')">Try it →</button><div id="result"></div></div>
+  </div>
+
+  <div class="endpoint" onclick="toggle(this)">
+    <span class="method">GET</span><span class="path">/api/ip</span>
+    <div class="desc">Get your public IP and user agent</div>
+    <div class="try-it"><code>curl "BASE/api/ip"</code><br><button class="try-btn" onclick="event.stopPropagation();tryIt('/api/ip')">Try it →</button><div id="result"></div></div>
+  </div>
+
+  <div class="endpoint" onclick="toggle(this)">
+    <span class="method">GET</span><span class="path">/api/lorem?paragraphs=3&sentences=4</span>
+    <div class="desc">Generate Lorem Ipsum text</div>
+    <div class="try-it"><code>curl "BASE/api/lorem?paragraphs=2"</code><br><button class="try-btn" onclick="event.stopPropagation();tryIt('/api/lorem?paragraphs=1&sentences=3')">Try it →</button><div id="result"></div></div>
+  </div>
+
+  <div class="endpoint" onclick="toggle(this)">
+    <span class="method">GET</span><span class="path">/api/color?hex=6366f1</span>
+    <div class="desc">Convert colors between HEX, RGB, HSL</div>
+    <div class="try-it"><code>curl "BASE/api/color?hex=6366f1"</code><br><button class="try-btn" onclick="event.stopPropagation();tryIt('/api/color?hex=6366f1')">Try it →</button><div id="result"></div></div>
+  </div>
+
+  <div class="endpoint" onclick="toggle(this)">
+    <span class="method post">POST</span><span class="path">/api/json/validate</span>
+    <div class="desc">Validate and pretty-print JSON</div>
+    <div class="try-it"><code>curl -X POST "BASE/api/json/validate" -H "Content-Type: application/json" -d '{"json":"{\"a\":1}"}'</code></div>
+  </div>
+</div>
+
+<div class="pricing" id="pricing">
+  <h2>Simple Pricing</h2>
+  <p style="color:var(--dim)">Start free. Upgrade when you need more.</p>
+  <div class="plans">
+    <div class="plan">
+      <h3>Free</h3>
+      <div class="price">$0</div>
+      <ul>
+        <li>100 requests/day</li>
+        <li>All endpoints</li>
+        <li>No API key needed</li>
+        <li>Community support</li>
+      </ul>
+    </div>
+    <div class="plan pro">
+      <h3>Pro</h3>
+      <div class="price">$5<small>/mo</small></div>
+      <ul>
+        <li>10,000 requests/day</li>
+        <li>All endpoints</li>
+        <li>API key for auth</li>
+        <li>Priority support</li>
+        <li>No rate limit headers</li>
+      </ul>
+      <a class="cta" href="https://lucasmdevdev.github.io/devapi-pro" id="upgrade-btn">Get Pro Access →</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Built by <a href="https://lucasmdevdev.github.io">Lucas M</a> · <a href="/api">API Docs (JSON)</a></p>
+</footer>
+</div>
+
+<script>
+function toggle(el){el.querySelector('.try-it')?.classList.toggle('active')}
+async function tryIt(url,type){
+  const btn=event.target;const res=btn.nextElementSibling;
+  res.style.display='block';res.textContent='Loading...';
+  try{
+    if(type==='img'){res.innerHTML=`<img src="${url}" style="max-width:100%;border-radius:4px">`}
+    else{const r=await fetch(url);const j=await r.json();res.textContent=JSON.stringify(j,null,2)}
+  }catch(e){res.textContent='Error: '+e.message}
+}
+document.querySelectorAll('code').forEach(c=>{c.textContent=c.textContent.replace(/BASE/g,location.origin)});
+</script>
+</body>
+</html>
